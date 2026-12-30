@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B站高清视频下载器</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-logo">B</div>
+          <div>
+            <h1>B站高清视频下载器</h1>
+            <p class="subtitle" id="downloadDirText">本地持久化 Cookie · 自动最高画质无损封装</p>
+          </div>
+        </div>
+        <div class="auth-panel" id="authPanel">
+          <span class="badge badge-muted">正在检查登录状态...</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="card downloader-card">
+          <label class="input-label" for="urlInput">B 站视频网址</label>
+          <div class="input-row">
+            <input
+              id="urlInput"
+              type="text"
+              placeholder="粘贴 bilibili.com/video/BV...、b23.tv 短链或直接输入 BV 号"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="parseBtn" class="btn btn-secondary" type="button">解析画质</button>
+            <button id="downloadBtn" class="btn btn-primary" type="button">下载视频</button>
+          </div>
+
+          <div class="options-bar">
+            <label class="toggle-check">
+              <input id="removeWatermarkCheck" type="checkbox" />
+              <span>去除右上角 B 站水印</span>
+            </label>
+            <div id="watermarkOptions" class="wm-options hidden">
+              <label class="select-wrap">
+                <span>区域</span>
+                <select id="wmPresetSelect">
+                  <option value="standard">标准右上角（UP主名 + bilibili）</option>
+                  <option value="compact">紧凑右上角（短昵称）</option>
+                  <option value="wide">宽幅右上角（长昵称）</option>
+                  <option value="custom">自定义位置（%）</option>
+                </select>
+              </label>
+              <div id="wmCustomInputs" class="wm-custom hidden">
+                <label>X% <input id="wmX" type="number" min="0" max="98" step="0.5" value="78" /></label>
+                <label>Y% <input id="wmY" type="number" min="0" max="98" step="0.5" value="1.8" /></label>
+                <label>宽% <input id="wmW" type="number" min="1" max="100" step="0.5" value="21" /></label>
+                <label>高% <input id="wmH" type="number" min="1" max="100" step="0.5" value="9.2" /></label>
+              </div>
+            </div>
+          </div>
+
+          <p class="hint" id="formHint">提示：登录后可自动下载 1080P / 1080P+ / 4K 最高画质，Cookie 保存在本地无需重复扫码。</p>
+
+          <div id="previewBox" class="preview-box hidden">
+            <div class="preview-meta">
+              <div class="preview-title" id="previewTitle"></div>
+              <div class="preview-sub" id="previewSub"></div>
+            </div>
+            <div class="preview-controls">
+              <label class="select-wrap">
+                <span>画质</span>
+                <select id="qualitySelect"></select>
+              </label>
+              <label class="select-wrap hidden" id="pageSelectWrap">
+                <span>分 P</span>
+                <select id="pageSelect"></select>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card tasks-card">
+          <div class="card-header">
+            <h2>下载任务</h2>
+            <button id="openFolderBtn" class="btn btn-ghost" type="button">打开下载文件夹</button>
+          </div>
+          <div id="taskList" class="task-list">
+            <div class="empty-state">暂无下载任务，在上方输入 B 站网址后点击「下载视频」即可开始。</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- QR Login Modal -->
+    <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>手机 B 站扫码登录</h3>
+          <button id="closeQrBtn" class="icon-btn" type="button" aria-label="关闭">&times;</button>
+        </div>
+        <div class="qr-body">
+          <div class="qr-frame">
+            <img id="qrImg" alt="B站登录二维码" />
+          </div>
+          <p id="qrStatusText" class="qr-status">正在生成二维码...</p>
+          <button id="refreshQrBtn" class="btn btn-secondary hidden" type="button">刷新二维码</button>
+        </div>
+        <p class="qr-note">登录凭证仅保存在本机 <code>data/cookies.json</code>，重启服务后自动生效。</p>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
